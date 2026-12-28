@@ -1,0 +1,40 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUpRight, BarChart3, BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { content } from './data/content';
+
+const icons = [Database, BarChart3, Code2, BriefcaseBusiness];
+
+export default function App() {
+  const [lang, setLang] = useState('es');
+  const [theme, setTheme] = useState('light');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = content[lang];
+  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dataset.theme = theme; }, [lang, theme]);
+  const ids = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+  const go = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setMenuOpen(false); };
+  return <div className="app-shell">
+    <header className="topbar"><a className="brand" href="#home" aria-label="Paula Barrionuevo">PB<span>.</span></a>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>{t.nav.map((item, i) => <button key={item} onClick={() => go(ids[i])}>{item}</button>)}</nav>
+      <div className="toolbar"><button className="tool-btn language" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} aria-label="Change language">{lang === 'es' ? 'EN' : 'ES'}</button><button className="tool-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle color theme">{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button><button className="tool-btn menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button></div>
+    </header>
+    <main>
+      <section className="hero section-wrap" id="home"><div className="hero-copy"><div className="availability"><span className="pulse"/>{t.available}</div><p className="eyebrow">{t.eyebrow}</p><h1>{t.headline}</h1><p className="hero-intro">{t.intro}</p><div className="hero-actions"><button className="btn btn-primary" onClick={() => go('projects')}>{t.viewProjects}<ArrowUpRight size={17}/></button><a className="btn btn-secondary" href="/cv-paula-barrionuevo.pdf" download><Download size={16}/>{t.downloadCv}</a></div><div className="hero-meta"><span>SQL</span><i/> <span>POWER BI</span><i/> <span>ETL</span><i/> <span>DATA ANALYTICS</span></div></div>
+        <div className="hero-art" aria-label="Abstract data visualization illustration"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-center"><BarChart3 size={54} strokeWidth={1.2}/></div><div className="float-card card-top"><span className="tiny-label">DATA</span><div className="mini-bars"><i/><i/><i/><i/><i/><i/></div></div><div className="float-card card-bottom"><span className="tiny-label">INSIGHTS</span><div className="line-graph"><svg viewBox="0 0 160 55" role="img" aria-label="Decorative upward trend"><path d="M2 45 C20 42 24 18 43 27 S70 43 88 22 S119 31 137 10 S150 9 158 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg></div></div><span className="art-dot dot-a"/><span className="art-dot dot-b"/><span className="art-dot dot-c"/></div>
+        <button className="scroll-cue" onClick={() => go('about')}><ArrowDown size={15}/><span>SCROLL TO EXPLORE</span></button>
+      </section>
+      <section className="section-wrap content-section" id="about"><SectionHeading label={t.aboutLabel} title={t.aboutTitle}/><div className="about-grid"><p className="about-main">{t.about}</p><div className="about-aside"><div className="quote-mark">“</div><p>{t.aboutNote}</p><div className="about-line"/></div></div></section>
+      <section className="section-wrap content-section" id="skills"><SectionHeading label={t.skillsLabel} title={t.skillsTitle} description={t.skillsIntro}/><div className="skills-grid">{t.skillGroups.map((group, i) => {const Icon = icons[i]; return <article className="skill-card" key={group.title}><div className="skill-icon"><Icon size={21}/></div><h3>{group.title}</h3><div className="tag-list">{group.items.map(item => <span className="tag" key={item}>{item}</span>)}</div></article>})}</div></section>
+      <section className="section-wrap content-section" id="projects"><SectionHeading label={t.projectsLabel} title={t.projectsTitle} description={t.projectsIntro}/><div className="projects-grid">{t.projects.map((project, i) => <article className={`project-card project-${i+1}`} key={project.number}><div className="project-top"><span className="project-number">{project.number} / 04</span><span className="project-status">{project.status}</span></div><div className="project-visual"><ProjectVisual index={i}/></div><p className="project-type">{project.type}</p><h3>{project.title}</h3><p className="project-description">{project.description}</p><div className="tag-list">{project.tools.map(tool => <span className="tag" key={tool}>{tool}</span>)}</div>{project.note && <p className="project-note"><Check size={14}/>{project.note}</p>}{project.link && <a className="project-link" href={project.link} target="_blank" rel="noreferrer">{lang === 'es' ? 'Ver proyecto' : 'View project'}<ExternalLink size={15}/></a>}</article>)}</div></section>
+      <section className="section-wrap content-section" id="experience"><SectionHeading label={t.experienceLabel} title={t.experienceTitle}/><div className="timeline"><div className="timeline-marker"><BriefcaseBusiness size={19}/></div><div className="timeline-content"><div className="timeline-heading"><div><h3>{t.role}</h3><p className="company">{t.company}</p></div><span className="period">{t.period}</span></div><ul>{t.expBullets.map(b => <li key={b}>{b}</li>)}</ul></div></div><div className="education-block"><div className="education-icon"><GraduationCap size={20}/></div><div><p className="eyebrow">{t.educationLabel}</p><h3>{t.degree}</h3><span className="education-status"><Check size={13}/>{t.degreeStatus}</span></div></div></section>
+      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><p className="eyebrow">{t.contactLabel}</p><h2>{t.contactTitle}</h2><p>{t.contactText}</p><div className="contact-actions"><a className="btn btn-primary" href="mailto:paulaceciliabarrionuevo@outlook.com"><Mail size={17}/>{t.email}<ArrowUpRight size={16}/></a><a className="btn btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/>{t.linkedin}</a></div><div className="contact-socials"><a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18}/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18}/></a></div></div></section>
+    </main>
+    <footer className="footer"><a className="brand" href="#home">PB<span>.</span></a><p>© {new Date().getFullYear()} Paula Barrionuevo · {t.footer}</p><button onClick={() => go('home')} aria-label="Back to top"><ArrowUpRight size={17}/></button></footer>
+  </div>;
+}
+function SectionHeading({label, title, description}) { return <div className="section-heading"><p className="eyebrow">{label}</p><h2>{title}</h2>{description && <p className="section-description">{description}</p>}</div>; }
+function ProjectVisual({index}) { return <div className={`visual visual-${index}`}>
+  {index === 0 && <><div className="visual-kpis"><i/><i/><i/></div><div className="visual-chart"><div className="chart-bars">{[35,58,44,76,54,88,65].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div><div className="chart-lines"><i/><i/><i/></div></div></>}
+  {index === 1 && <><div className="bike-ring"><span>↗</span><span>●</span><span>●</span><span>●</span></div><div className="bike-stats"><i/><i/><i/></div></>}
+  {index === 2 && <><div className="sales-total"/><div className="sales-columns">{[30,52,45,75,62,90,68,82].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div></>}
+  {index === 3 && <div className="pipeline-flow"><span>Source</span><b>→</b><span>Transform</span><b>→</b><span>Validate</span><b>→</b><span>Analyze</span></div>}
+</div>; }
